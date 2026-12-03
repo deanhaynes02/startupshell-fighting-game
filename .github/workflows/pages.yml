@@ -25,7 +25,8 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Reassemble Unity game data
         run: |
-          cat game-data/Web.data.unityweb.part-* > site/Build/Web.data.unityweb
+          name="$(awk '{print $2}' game-data/SHA256SUMS)"
+          cat game-data/Web.data.unityweb.part-* > "site/Build/$name"
           cd site/Build
           sha256sum --check ../../game-data/SHA256SUMS
       - uses: actions/upload-pages-artifact@v4
